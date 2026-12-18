@@ -1,0 +1,19 @@
+Voopie AI
+Copyright 2026 Mehul Bhatia
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Third-party software
+--------------------
+Voopie AI is built with Electron (https://www.electronjs.org), licensed under
+the MIT License. Installers also include Electron's own license files
+(LICENSE.electron.txt and LICENSES.chromium.html).
+Build tooling: electron-builder (MIT).
+
+Claude Code is NOT included or redistributed. Voopie AI starts the separate
+"claude" command-line program that you install yourself, under Anthropic's own
+terms.
+
+Trademarks
+----------
+Voopie AI is an independent project. It is not affiliated with, endorsed by or
+sponsored by Anthropic. "Claude" and "Claude Code" are trademarks of Anthropic.

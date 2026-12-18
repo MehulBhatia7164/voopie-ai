@@ -1,0 +1,28 @@
+# Dependencies and build output
+node_modules/
+dist/
+installer/
+out/
+
+# Secrets and local data (never commit these)
+.env
+.env.*
+config.json
+chats/
+images/
+projects.json
+tool-extra.json
+*.bak
+*.corrupt-*
+*.migrated
+
+# Logs and OS files
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editors
+.vscode/
+.idea/

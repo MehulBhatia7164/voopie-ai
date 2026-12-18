@@ -1,0 +1,33 @@
+{
+  "name": "voopie-ai",
+  "version": "1.0.0",
+  "description": "Desktop chat app for Claude Code with project folders, tool approvals and your own API provider.",
+  "author": "Mehul Bhatia",
+  "license": "Apache-2.0",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win --dir",
+    "setup": "electron-builder --win --dir && \"C:\\Program Files (x86)\\Inno Setup 6\\ISCC.exe\" voopie-ai.iss"
+  },
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "electron-builder": "^25.0.0"
+  },
+  "build": {
+    "appId": "local.voopie.ai",
+    "productName": "Voopie AI",
+    "files": [
+      "main.js",
+      "preload.js",
+      "proxy.js",
+      "store.js",
+      "icon.ico",
+      "renderer/**"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "icon.ico"
+    }
+  }
+}
