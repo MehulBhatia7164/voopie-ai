@@ -16,9 +16,9 @@ A Windows desktop chat app for [Claude Code](https://docs.claude.com/en/docs/cla
 - **Safe storage.** One file per chat with backups. Your API key is encrypted by Windows.
 - **Export** one chat or a whole project to Markdown.
 
-| Chats and projects | Approval prompt |
+| Chats | projects |
 |---|---|
-| ![Sidebar](docs/screenshots/sidebar.png) | ![Approval](docs/screenshots/approval.png) |
+| ![Sidebar](docs/screenshots/chats.png) | ![Approval](docs/screenshots/projects.png) |
 
 ## Install
 
