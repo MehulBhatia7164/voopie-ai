@@ -1,6 +1,6 @@
 {
   "name": "voopie-ai",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Desktop chat app for Claude Code with project folders, tool approvals and your own API provider.",
   "author": "Mehul Bhatia",
   "license": "Apache-2.0",
@@ -9,6 +9,9 @@
     "start": "electron .",
     "dist": "electron-builder --win --dir",
     "setup": "electron-builder --win --dir && \"C:\\Program Files (x86)\\Inno Setup 6\\ISCC.exe\" voopie-ai.iss"
+  },
+  "dependencies": {
+    "@anthropic-ai/claude-code": "2.1.340"
   },
   "devDependencies": {
     "electron": "^33.0.0",
@@ -22,8 +25,13 @@
       "preload.js",
       "proxy.js",
       "store.js",
+      "skills.js",
       "icon.ico",
-      "renderer/**"
+      "renderer/**",
+      "!node_modules/@anthropic-ai/claude-code/**"
+    ],
+    "asarUnpack": [
+      "node_modules/@anthropic-ai/**"
     ],
     "win": {
       "target": "nsis",

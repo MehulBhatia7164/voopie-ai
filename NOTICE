@@ -9,9 +9,10 @@ the MIT License. Installers also include Electron's own license files
 (LICENSE.electron.txt and LICENSES.chromium.html).
 Build tooling: electron-builder (MIT).
 
-Claude Code is NOT included or redistributed. Voopie AI starts the separate
-"claude" command-line program that you install yourself, under Anthropic's own
-terms.
+Installers include the unmodified Claude Code program, (c) Anthropic PBC,
+all rights reserved. It is not covered by this project's Apache license.
+Its use is subject to Anthropic's terms:
+https://code.claude.com/docs/en/legal-and-compliance
 
 Trademarks
 ----------

@@ -50,3 +50,7 @@ header{border:0;padding:12px 20px;font-size:13px}#crumb{color:var(--mute)}#crumb
 #folders{display:none}.ren{width:100%;padding:1px 6px;border-radius:4px}.fchip{background:#333;border-radius:4px;padding:1px 8px;margin-bottom:4px;font-size:12px}
 #menu{min-width:220px}#menu input{margin:3px;border-radius:4px}.plist{max-height:220px;overflow:auto;display:flex;flex-direction:column}#menu small{color:var(--mute);padding:6px 10px}
 #thumbs button{font-size:12px;background:#262626;border:0;color:var(--text)}
+
+#sdlg{width:560px}#sdlg textarea{display:block;width:100%;color:var(--text);resize:vertical}#sdlg details{margin:10px 0}#sdlg summary{cursor:pointer;margin-bottom:8px}#smsg{white-space:pre-wrap;color:var(--acc)}
+.sk{border-top:1px solid var(--line);padding:8px 0}.sk .cmd{margin:4px 4px 0 0;color:var(--acc)}.bad{color:var(--bad)}
+#slash{max-height:200px;overflow:auto;border-bottom:1px solid var(--line);margin-bottom:6px}#slash button{display:block;width:100%;text-align:left;border:0;background:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#slash button:hover{background:var(--line)}#slash span{color:var(--mute)}

@@ -1,7 +1,7 @@
 <!doctype html><html><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'"><title>Voopie AI</title><link rel="stylesheet" href="styles.css"></head><body>
-<aside><div class="brand">Voopie <i>AI</i></div><button id="new">+ New chat</button><input id="find" type="search" placeholder="Search chats"><div id="list"></div><button id="gear">Settings</button></aside>
+<aside><div class="brand">Voopie <i>AI</i></div><button id="new">+ New chat</button><input id="find" type="search" placeholder="Search chats"><div id="list"></div><button id="skills">Skills</button><button id="gear">Settings</button></aside>
 <main><header><div id="crumb"><span id="proj"></span><b id="title">New chat</b></div><div class="r"><div id="folders"></div><button id="export" title="Export chat as Markdown">Export</button></div></header><div id="msgs"></div>
-<div id="comp"><div class="box"><div id="warn" hidden>Full access is on. Commands and file changes run without asking you.</div><div id="thumbs"></div><textarea id="in" rows="1" placeholder="Ask anything…"></textarea>
+<div id="comp"><div class="box"><div id="warn" hidden>Full access is on. Commands and file changes run without asking you.</div><div id="slash" hidden></div><div id="thumbs"></div><textarea id="in" rows="1" placeholder="Ask anything…"></textarea>
 <div class="row"><button id="att" title="Add images or files">+</button><select id="perm"><option value="default">Ask first</option><option value="acceptEdits">Auto-accept edits</option><option value="plan">Plan mode</option><option value="bypassPermissions">Full access</option></select><button id="mdl" title="Change model"></button><span class="grow"></span><input id="img" type="file" multiple hidden><button id="send" title="Send">↑</button></div></div></div></main>
 <section id="viewer" hidden><div class="r"><span id="vname"></span><button id="vshow">Show in folder</button><button id="vsave" class="primary">Save</button><button id="vclose">×</button></div><textarea id="vtext" spellcheck="false"></textarea></section>
 <dialog id="pdlg"><h3>Project</h3><label>Name<input id="pname"></label><div id="pf"></div><button id="padd">Add folder</button><p id="perr"></p><div class="r end"><button id="pdel">Delete project</button><button id="pcancel">Cancel</button><button id="psave" class="primary">Save project</button></div></dialog>
@@ -13,5 +13,9 @@
 <label>Folder for normal chats<div class="r"><input id="wd"><button id="browse">Browse</button></div></label>
 <p id="tres"></p><div class="r end"><button id="test">Test connection</button><button id="cancel">Cancel</button><button id="save" class="primary">Save</button></div></dialog>
 <dialog id="fdlg"><h3>Turn on full access?</h3><p>The model can run any command and change or delete files without asking. Weaker models make this riskier.</p><div class="r end"><button id="fno">Cancel</button><button id="fyes">Turn on full access</button></div></dialog>
+<dialog id="sdlg"><div class="r"><h3>Skills</h3><button id="sclose">Close</button></div>
+<label>Add from GitHub (one link per line)<textarea id="surl" rows="4" placeholder="https://github.com/owner/repo"></textarea></label><div class="r end"><button id="sadd" class="primary">Install all</button></div>
+<details><summary>Create a SKILL.md</summary><label>Skill name<input id="sname" placeholder="explain-code"></label><label>Description (when should Claude use it?)<input id="sdesc"></label><label>Instructions<textarea id="sbody" rows="7"></textarea></label><div class="r"><button id="sload">Load a .md file</button><button id="smake" class="primary">Save skill</button></div><input id="sfile" type="file" accept=".md" hidden></details>
+<p id="smsg" role="status"></p><div class="r"><b>Installed</b><button id="sfolder">Open folder</button></div><div id="slist"></div></dialog>
 <div id="menu" hidden></div>
-<script src="app.js"></script></body></html>
+<script src="app.js"></script><script src="skills-ui.js"></script></body></html>

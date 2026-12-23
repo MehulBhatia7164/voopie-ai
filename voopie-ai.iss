@@ -5,7 +5,7 @@
 ; Then open it in Inno Setup and press Compile (Ctrl+F9).
 
 #define MyAppName "Voopie AI"
-#define MyAppVersion "1.0.0"
+#define MyAppVersion "1.1.0"
 #define MyAppPublisher "Local"
 #define MyAppExeName "Voopie AI.exe"
 #define BuildDir "dist\win-unpacked"

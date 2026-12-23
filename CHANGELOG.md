@@ -1,5 +1,23 @@
 # Changelog
 
+## v1.1.0 - 2026-12-23
+
+### Added
+- Skills screen: install skills from several GitHub links at once, or write your own `SKILL.md`.
+- Type `/` in the message box to find and use skill commands.
+- GitHub links are downloaded and installed one at a time, and links already downloaded are skipped.
+
+### Changed
+- Claude Code is now bundled, so you no longer install it separately.
+
+### Fixed
+- PowerShell commands now show the same command preview and delete warning as Bash commands.
+
+### Known limitations
+- Windows only.
+- Installing skills from GitHub needs Git.
+- Only skills are installed from GitHub, not plugins, hooks or MCP servers.
+
 ## v1.0.0 - 2026-12-18
 
 First public release.

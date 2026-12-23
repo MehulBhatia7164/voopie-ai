@@ -30,10 +30,10 @@ function renderMsg(m,mi){
 const fmt=n=>n>=1e6?(n/1e6).toFixed(2)+'M':n>=1e3?(n/1e3).toFixed(1)+'k':String(Math.round(n||0));
 const bn=p=>p.split(/[\\/]/).filter(Boolean).pop()||p,save=()=>api.chatsSet(chats);
 const proj=c=>projects.find(p=>p.id===c.projectId),chip=f=>`<button class="chip" data-dir="${esc(f)}" title="${esc(f)}">${esc(bn(f))}</button>`;
-const DEL=/\b(rm|rmdir|rd|del|erase|unlink|shred|format|mkfs|Remove-Item|ri)\b|git\s+(reset\s+--hard|clean|push|checkout\s+--)|-delete|truncate/i,cut=(s,n=700)=>{s=String(s??'');return s.length>n?s.slice(0,n)+'…':s};
-function descr({name,input:i={}}){const p=esc(i.file_path||i.path||i.notebook_path||''),risk=name==='Bash'&&DEL.test(i.command||'');
+const SHELL=n=>n==='Bash'||n==='PowerShell',DEL=/\b(rm|rmdir|rd|del|erase|unlink|shred|format|mkfs|Remove-Item|ri)\b|git\s+(reset\s+--hard|clean|push|checkout\s+--)|-delete|truncate/i,cut=(s,n=700)=>{s=String(s??'');return s.length>n?s.slice(0,n)+'…':s};
+function descr({name,input:i={}}){const p=esc(i.file_path||i.path||i.notebook_path||''),risk=SHELL(name)&&DEL.test(i.command||'');
  const H=(t,body,tag)=>`<div class="ah"><b>${t}</b>${tag?`<em class="${risk?'bad':''}">${tag}</em>`:''}</div>${body}`;
- if(name==='Bash')return{risk,html:H('Run this command',`${i.description?`<p>${esc(i.description)}</p>`:''}<pre>${esc(cut(i.command))}</pre>`,risk?'May delete or overwrite data':'May change things on your PC')};
+ if(SHELL(name))return{risk,html:H('Run this command',`${i.description?`<p>${esc(i.description)}</p>`:''}<pre>${esc(cut(i.command))}</pre>`,risk?'May delete or overwrite data':'May change things on your PC')};
  if(name==='Write')return{html:H(`Create or overwrite <code>${p}</code>`,`<pre>${esc(cut(i.content,400))}</pre>`,'Changes a file')};
  if(name==='Edit'||name==='MultiEdit')return{html:H(`Edit <code>${p}</code>`,`<pre>${esc(cut(i.old_string??JSON.stringify(i.edits),300))}\n→\n${esc(cut(i.new_string??'',300))}</pre>`,'Changes a file')};
  if(name==='WebFetch')return{html:H('Fetch a web page',`<pre>${esc(i.url||'')}</pre>`)};
@@ -95,7 +95,7 @@ api.onEv((id,ev)=>{const c=chats.find(x=>x.id===id),m=c?.messages.at(-1),st=run[
   if(ev.is_error&&!m.items.some(i=>i.type==='text'))m.err=ev.result||'Request failed'}
  if(c===cur)upd()});
 api.onDone((id,code,err)=>{const c=chats.find(x=>x.id===id),m=c?.messages.at(-1),st=run[id];if(!c)return;delete run[id];m.running=false;delete m.asks;
- if(st?.stopped)m.note='Stopped';else if(code&&!m.err&&(err||!m.items.length)){m.err=err||'claude exited with code '+code;if(/not recognized|not found/i.test(m.err))m.err+='\nInstall Claude Code: npm install -g @anthropic-ai/claude-code'}
+ if(st?.stopped)m.note='Stopped';else if(code&&!m.err&&(err||!m.items.length)){m.err=err||'claude exited with code '+code;if(/ENOENT/.test(m.err))m.err+='\nThe bundled Claude Code is missing. Reinstall Voopie AI.'}
  c.t=Date.now();save();if(c===cur)renderAll();renderList();
  if(c.needsTitle&&!code&&!m.err){delete c.needsTitle;api.title(c.messages[0].text).then(r=>{const n=r.ok&&r.out.split('\n')[0].replace(/^["'# *]+|["'*.]+$/g,'').slice(0,60);if(n){c.title=n;save();renderList();if(c===cur)$('#title').textContent=n}})}});
 const fit=()=>{const t=$('#in');t.style.height='auto';t.style.height=Math.min(t.scrollHeight,200)+'px'};
